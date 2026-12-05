@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開発者ウェブコンソール：AIエージェントでPiアプリを作る | Pi Network 公式ブログ 日本語まとめ（2025年以降）</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin: 0; background: #f6f7f9; color: #1a1d21; line-height: 1.7; overflow-x: hidden; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 18px 64px; background: #fff; }
+h1 { font-size: 1.5rem; line-height: 1.4; }
+h2 { margin-top: 2.2em; border-bottom: 2px solid #e3e6ea; padding-bottom: .3em; font-size: 1.2rem; }
+h3 { margin-top: 1.6em; font-size: 1.05rem; }
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; margin: 1em 0; font-size: .86rem; }
+@media (max-width: 600px) { th, td { padding: 5px 5px; overflow-wrap: anywhere; } table { font-size: .8rem; min-width: 0; table-layout: fixed; } }
+th, td { border: 1px solid #d8dce1; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f0f2f5; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.meta { background: #f0f2f5; border-radius: 8px; padding: 14px 18px; font-size: .92rem; }
+.meta p { margin: .3em 0; }
+.note { background: #fff8e6; border: 1px solid #f0d98c; border-radius: 8px; padding: 10px 16px; font-size: .9rem; }
+a { color: #0b5cad; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
+img { max-width: 100%; }
+.small { font-size: .85rem; color: #555; overflow-wrap: anywhere; }
+input#q { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 1rem; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: inherit; margin: 4px 0 10px; }
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #e8e8e8; }
+  main { background: #1a1a1a; }
+  h2 { border-bottom-color: #3a3a3a; }
+  th, td { border-color: #3d3d3d; }
+  th { background: #262626; }
+  .meta { background: #242424; }
+  .note { background: #2b2410; border-color: #8a7420; }
+  a { color: #7cc4ff; }
+  .small { color: #a8a8a8; }
+  input#q { background: #242424; border-color: #3d3d3d; }
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DGH1J6V1HX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DGH1J6V1HX');
+</script>
+
+</head>
+<body>
+<main>
+<p class="small"><a href="index.html">← 一覧へ戻る</a></p>
+<h1>開発者ウェブコンソール：AIエージェントでPiアプリを作る</h1>
+<div class="meta">
+<p>公開日：2026年12月4日</p>
+<p>カテゴリ：開発者向け、一般</p>
+<p>元の英語タイトル：Developer Web Console: Build Pi Apps with AI Agents</p>
+<p><a href="https://minepi.com/blog/developer-web-console/">原文（英語）</a></p>
+</div>
+<div class="note"><p>このページは、Pi Network公式ブログの記事を平たい日本語で要約したものである。全文の翻訳ではない。正確な表現は<a href="https://minepi.com/blog/developer-web-console/">原文（英語）</a>を確認してほしい。</p></div>
+<p>Pi Networkの新しい開発者ウェブコンソール（ブラウザで使う開発者向けの管理画面）を使えば、開発者は好みのAIコーディングエージェント（指示を受けてプログラム作業を進めるAI）を使ってアプリを作り、登録し、PiのAPI（他のプログラムからPiの機能を使うための接続口）を組み込み、エコシステムへの掲載を申請できる。</p>
+<p>このAIを使う開発の仕組みは、エコシステム・サミットで紹介された。アプリをPiのエコシステムに持ち込む際にこれまで必要だった手作業の多くをなくし、かかる時間を短くする。</p>
+<h2>MCPでAIエージェントと開発ツールをつなぐ</h2>
+<p>ブラウザで使う開発者ウェブコンソールと、PiのMCPサーバーを通じて、対応するAIコーディングエージェントをPiの開発ツールにつなぎ、自然言語（ふだん使う言葉）による指示で、対応する設定や組み込みの作業を行える。</p>
+<p>MCP（モデル・コンテキスト・プロトコル）は、AIアプリが外部のツールや情報につながるための共通の方法を定めた公開の標準である。この流れでは、開発者の指示に応じて、対応するコーディングエージェントがPiの開発ツールと連携して作業する。</p>
+<p>作業には、Piアプリの作成と登録、アプリの設定とURLの調整、Pi認証（Pi Authentication、利用者が誰かを確認する仕組み）やPi Payments（Piでの支払いの仕組み）といったPiのAPIの組み込みが含まれる。エコシステムへの掲載を申請したアプリは、審査と掲載条件の対象になる。</p>
+<h2>手作業を減らし、開発者が確かめる責任は残る</h2>
+<p>複数の設定手順や文書、開発画面を手でたどる代わりに、AIエージェントが技術的な設定と実装の多くを担い、必要な場面では人の承認が入る。Piの創設者であるNicolas Kokkalisは、ゼロからアプリを作る過程を実演した。</p>
+<p>開発者ウェブコンソールは、アプリの管理と開発資源へのアクセスを1か所にまとめた画面も提供する。従来の開発と、AIを使う開発の両方を支える。</p>
+<p>開発者ウェブコンソールは、Piでアプリを作る際の技術的な壁を下げ、より多くの作り手が参加しやすくする。開発者は、役に立つ機能や使い心地に力を注げる一方、アプリの確認とテストを行い、Piの条件を満たす責任は残る。</p>
+<h2>始め方とPi Next</h2>
+<p>始めるには、Piアカウントで開発者ウェブコンソールにサインインし、使うAIコーディングツール向けのエージェント接続の案内に従う。新しいアプリのプロジェクトでも、既存のプロジェクトでも使える。</p>
+<p>Pi Nextは、このツールをすぐに使う機会である。現在開催中のハッカソン（短期間で集中的に開発を競う催し）で、開発者、スタートアップ、バイブコーダー（AIと対話しながらアプリを作る人）に、エコシステムに実用性をもたらすアプリを作り、賞金総額20万USDTを競うよう呼びかけている。</p>
+<p>開発者ウェブコンソールのハッカソン用タブから登録する。賞の対象になるには、チームの全員が登録しなければならない。最終提出の締め切りは2027年1月5日午後11時59分（PST、太平洋標準時）である。</p>
+<p class="small"><a href="index.html">← 一覧へ戻る</a>／<a href="https://minepi.com/blog/developer-web-console/">原文（英語）</a></p>
+<p class="small">English version: <a href="2026-12-04-developer-web-console_en.html">plain-English summary</a></p>
+</main>
+</body>
+</html>
